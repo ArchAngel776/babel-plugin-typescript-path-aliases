@@ -61,7 +61,7 @@ let ConfigCompiler = exports.default = /*#__PURE__*/function () {
       rootDirs
     } = tsConfig.compilerOptions;
     if (rootDir) {
-      const scope = (0, _path.resolve)(this.workSpace, rootDir);
+      const scope = (0, _path.resolve)(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", rootDir);
       return this.matchPatterns(scope);
     }
     if (!rootDirs) {

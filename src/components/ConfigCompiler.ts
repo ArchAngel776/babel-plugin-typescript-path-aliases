@@ -71,7 +71,7 @@ export default class ConfigCompiler
         const { rootDir, rootDirs } = tsConfig.compilerOptions
 
         if (rootDir) {
-            const scope = resolve(this.workSpace, rootDir)
+            const scope = resolve(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", rootDir)
             return this.matchPatterns(scope)
         }
 
