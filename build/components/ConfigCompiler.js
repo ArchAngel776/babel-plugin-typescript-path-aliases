@@ -6,12 +6,12 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var _path = require("path");
 var _glob = require("glob");
-var _rootPath = _interopRequireDefault(require("@main/hooks/rootPath"));
+var _rootPath = _interopRequireDefault(require("../hooks/rootPath"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toPrimitive(t, e) { if ("object" != typeof t || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 let ConfigCompiler = exports.default = /*#__PURE__*/function () {
   function ConfigCompiler(target, workSpace) {
     this.target = void 0;
@@ -24,17 +24,14 @@ let ConfigCompiler = exports.default = /*#__PURE__*/function () {
     if (!this.isInScope(tsConfig)) {
       return;
     }
-    const {
-      baseUrl,
-      paths
-    } = this.getAliasesData(tsConfig);
-    if (!baseUrl || !paths) {
+    const paths = this.getPaths(tsConfig);
+    if (!paths) {
       return;
     }
     for (const alias in paths) {
       const patterns = paths[alias];
       patterns.forEach(pattern => {
-        const root = (0, _path.resolve)(this.workSpace, baseUrl, (0, _rootPath.default)(pattern));
+        const root = (0, _path.resolve)(this.workSpace, (0, _rootPath.default)(pattern));
         const reference = source.value.replace(new RegExp(`^${(0, _rootPath.default)(alias)}`), root);
         if ((0, _path.isAbsolute)(reference)) {
           source.value = this.createRelativeSourcePath(this.target, reference);
@@ -93,23 +90,11 @@ let ConfigCompiler = exports.default = /*#__PURE__*/function () {
     }
     return null;
   };
-  _proto.getBaseURL = function getBaseURL(tsConfig) {
-    if (tsConfig.compilerOptions?.baseUrl) {
-      return tsConfig.compilerOptions.baseUrl;
-    }
-    return null;
-  };
   _proto.getPaths = function getPaths(tsConfig) {
     if (tsConfig.compilerOptions?.paths) {
       return tsConfig.compilerOptions.paths;
     }
     return null;
-  };
-  _proto.getAliasesData = function getAliasesData(tsConfig) {
-    return {
-      baseUrl: this.getBaseURL(tsConfig),
-      paths: this.getPaths(tsConfig)
-    };
   };
   _proto.matchPatterns = function matchPatterns(path) {
     for (const pattern of (0, _glob.globSync)(path)) {

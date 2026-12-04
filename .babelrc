@@ -13,7 +13,13 @@
                 }
             }
         ],
-        "@babel/preset-typescript"
+        [
+            "@babel/preset-typescript",
+            {
+                "allowDeclareFields": true,
+                "optimizeConstEnums": true
+            }
+        ]
     ],
     "plugins": [
         "@babel/plugin-transform-class-properties",

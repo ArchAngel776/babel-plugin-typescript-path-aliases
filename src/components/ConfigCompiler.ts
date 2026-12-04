@@ -4,7 +4,6 @@ import { StringLiteral } from "@babel/types"
 import { MapLike } from "typescript"
 import rootPath from "../hooks/rootPath"
 import TSConfig from "../interfaces/TSConfig"
-import AliasesData from "../interfaces/AliasesData"
 
 
 export default class ConfigCompiler
@@ -25,9 +24,9 @@ export default class ConfigCompiler
             return
         }
 
-        const { baseUrl, paths } = this.getAliasesData(tsConfig)
+        const paths = this.getPaths(tsConfig)
 
-        if (!baseUrl || !paths) {
+        if (!paths) {
             return
         }
 
@@ -35,7 +34,7 @@ export default class ConfigCompiler
             const patterns = paths[alias]
 
             patterns.forEach(pattern => {
-                const root = resolve(this.workSpace, baseUrl, rootPath(pattern))
+                const root = resolve(this.workSpace, rootPath(pattern))
                 const reference = source.value.replace(new RegExp(`^${rootPath(alias)}`), root)
 
                 if (isAbsolute(reference)) {
@@ -114,15 +113,6 @@ export default class ConfigCompiler
         return null
     }
 
-    public getBaseURL(tsConfig: TSConfig): string | null
-    {
-        if (tsConfig.compilerOptions?.baseUrl) {
-            return tsConfig.compilerOptions.baseUrl
-        }
-
-        return null
-    }
-
     public getPaths(tsConfig: TSConfig): MapLike<Array<string>> | null
     {
         if (tsConfig.compilerOptions?.paths) {
@@ -130,14 +120,6 @@ export default class ConfigCompiler
         }
 
         return null
-    }
-
-    protected getAliasesData(tsConfig: TSConfig): AliasesData
-    {
-        return {
-            baseUrl: this.getBaseURL(tsConfig),
-            paths: this.getPaths(tsConfig)
-        }
     }
 
     protected matchPatterns(path: string): boolean
