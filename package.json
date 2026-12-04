@@ -24,7 +24,9 @@
   "scripts": {
     "build": "npx babel src --out-dir build --extensions=\".ts\"",
     "types": "tsc",
-    "test": "jest"
+    "clean": "rm -rf build @types",
+    "test": "jest",
+    "prepack": "npm run clean && npm run build && npm run types"
   },
   "dependencies": {
     "get-root-path": "^3.0.1",
