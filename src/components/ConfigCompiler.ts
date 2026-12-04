@@ -34,7 +34,7 @@ export default class ConfigCompiler
             const patterns = paths[alias]
 
             patterns.forEach(pattern => {
-                const root = resolve(this.workSpace, rootPath(pattern))
+                const root = resolve(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", rootPath(pattern))
                 const reference = source.value.replace(new RegExp(`^${rootPath(alias)}`), root)
 
                 if (isAbsolute(reference)) {
@@ -71,7 +71,7 @@ export default class ConfigCompiler
         const { rootDir, rootDirs } = tsConfig.compilerOptions
 
         if (rootDir) {
-            const scope = resolve(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", rootDir)
+            const scope = resolve(this.workSpace, rootDir)
             return this.matchPatterns(scope)
         }
 

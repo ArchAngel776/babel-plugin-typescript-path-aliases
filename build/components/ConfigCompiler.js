@@ -31,7 +31,7 @@ let ConfigCompiler = exports.default = /*#__PURE__*/function () {
     for (const alias in paths) {
       const patterns = paths[alias];
       patterns.forEach(pattern => {
-        const root = (0, _path.resolve)(this.workSpace, (0, _rootPath.default)(pattern));
+        const root = (0, _path.resolve)(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", (0, _rootPath.default)(pattern));
         const reference = source.value.replace(new RegExp(`^${(0, _rootPath.default)(alias)}`), root);
         if ((0, _path.isAbsolute)(reference)) {
           source.value = this.createRelativeSourcePath(this.target, reference);
@@ -61,7 +61,7 @@ let ConfigCompiler = exports.default = /*#__PURE__*/function () {
       rootDirs
     } = tsConfig.compilerOptions;
     if (rootDir) {
-      const scope = (0, _path.resolve)(this.workSpace, tsConfig.compilerOptions?.baseUrl ?? ".", rootDir);
+      const scope = (0, _path.resolve)(this.workSpace, rootDir);
       return this.matchPatterns(scope);
     }
     if (!rootDirs) {
